@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4o7lahhnqgbs"]
+
+[ext_resource type="Script" uid="uid://cm4xum6b3cuty" path="res://Feedback Form/APIFormSend.gd" id="1_3jdg7"]
+
+[node name="API Form Send" type="Node" unique_id=1337787229]
+script = ExtResource("1_3jdg7")

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dtqg8qjd1gtsf"]
+
+[ext_resource type="Script" uid="uid://bc7tx6myy7vrb" path="res://Feedback Form/thankyou_box.gd" id="1_7i8xb"]
+[ext_resource type="Texture2D" uid="uid://2qer16usgeb5" path="res://PaperUI/TitleContainers/TitleContainerExit.png" id="3_jdvvp"]
+[ext_resource type="Texture2D" uid="uid://bt3x7bipoac1h" path="res://PaperUI/Backgrounds/BackgroundSettingsMenu.png" id="3_ofbsa"]
+[ext_resource type="Texture2D" uid="uid://ctjc22f6shu4e" path="res://PaperUI/Buttons/ButtonClose2.png" id="5_8jiq8"]
+[ext_resource type="FontFile" uid="uid://bcubdhtjpxu4f" path="res://edosz.ttf" id="5_hsx56"]
+[ext_resource type="Texture2D" uid="uid://js4v2olc5fwg" path="res://PaperUI/Buttons/ButtonClose2Active.png" id="6_576jd"]
+
+[node name="Thankyou Box" type="Control" unique_id=154226032]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7i8xb")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1748144296]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ofbsa")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1720246475]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 0
+offset_left = 65.0
+offset_top = -15.0
+offset_right = 428.0
+offset_bottom = 70.0
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("3_jdvvp")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="TextureRect2" unique_id=992509552]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 277.0
+offset_bottom = 72.0
+size_flags_vertical = 6
+theme_override_fonts/font = ExtResource("5_hsx56")
+theme_override_font_sizes/font_size = 48
+text = "Bug Submitted!"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=2017510858]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 43.0
+offset_top = -92.0
+offset_right = -29.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer2" unique_id=734925164]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_hsx56")
+theme_override_font_sizes/font_size = 36
+text = "Thank you for helping us 
+make this game better!"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=619556723]
+layout_mode = 0
+offset_left = 398.0
+offset_top = 405.0
+offset_right = 473.0
+offset_bottom = 455.0
+texture_normal = ExtResource("5_8jiq8")
+texture_pressed = ExtResource("6_576jd")
+ignore_texture_size = true
+stretch_mode = 0
