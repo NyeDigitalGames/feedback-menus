@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FeedbackConfig" format=3 uid="uid://jgnt45ilabl3"]
+
+[ext_resource type="Script" uid="uid://b5jyrfsqu4nrj" path="res://Feedback Form/FeedbackConfig.gd" id="1_h2pkk"]
+
+[resource]
+script = ExtResource("1_h2pkk")
+mode = 1
+game_name = "Feedback Testing"
+base_url = "https://docs.google.com/forms/d/e/1FAIpQLSdDkpTfh31Ca6QFI4UMT08BF0_bU29RT_ubn_h7STMyAHD94w/formResponse?submit=Submit?usp=pp_url"
+entry_scene_name = "entry.2063045362"
+entry_platform = "entry.1107929602"
+entry_build_version = "entry.1399284050"
+entry_impact_level = "entry.1674288095"
+entry_intent = "entry.940109843"
+api_url = "http://localhost/NyeDigitalGames/feedbackcollector.php"
+api_key = "dev-feedback-key-123"
+metadata/_custom_type_script = "uid://b5jyrfsqu4nrj"

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://chtbp2jvnm3f5" path="res://Feedback Form/feedback_box.gd" id="1_k75fu"]
 [ext_resource type="Texture2D" uid="uid://bt3x7bipoac1h" path="res://PaperUI/Backgrounds/BackgroundSettingsMenu.png" id="1_pj5um"]
+[ext_resource type="Resource" uid="uid://jgnt45ilabl3" path="res://Feedback Form/FeedbackConfig.tres" id="2_a455y"]
 [ext_resource type="Texture2D" uid="uid://dnasg7r0d62an" path="res://PaperUI/TitleContainers/TitleContainerSave.png" id="2_k75fu"]
 [ext_resource type="FontFile" uid="uid://bcubdhtjpxu4f" path="res://edosz.ttf" id="3_lnihx"]
 [ext_resource type="ButtonGroup" uid="uid://k8pubhl4lqur" path="res://Feedback Form/rating_button_group.tres" id="5_sasyv"]
@@ -10,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://0jdj7r85e24t" path="res://PaperUI/Buttons/Tab.png" id="8_sl4et"]
 [ext_resource type="Texture2D" uid="uid://b8frg8q7qpxnn" path="res://PaperUI/Buttons/SmallButtons/ButtonSmallGreen.png" id="9_n8gw1"]
 [ext_resource type="Texture2D" uid="uid://d4vbdaqgfsll" path="res://PaperUI/Buttons/SmallButtons/ButtonSmallGreenActive.png" id="10_bqatp"]
+[ext_resource type="Texture2D" uid="uid://b2xe3kw1jtt2y" path="res://PaperUI/Buttons/SmallButtons/ButtonSmallWhiteActive.png" id="12_ecuhx"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_viusa"]
 texture = ExtResource("8_sl4et")
@@ -32,6 +34,7 @@ offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k75fu")
+config = ExtResource("2_a455y")
 impact_buttons = ExtResource("5_sasyv")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1748144296]
@@ -323,6 +326,7 @@ offset_right = 480.0
 offset_bottom = 458.0
 texture_normal = ExtResource("9_n8gw1")
 texture_pressed = ExtResource("10_bqatp")
+texture_disabled = ExtResource("12_ecuhx")
 ignore_texture_size = true
 stretch_mode = 0
 

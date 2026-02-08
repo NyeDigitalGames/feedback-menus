@@ -1,12 +1,8 @@
 class_name FeedbackCollector extends Control
 
 const THANKYOU_BOX = preload("uid://dtqg8qjd1gtsf")
-const GOOGLE_FORM_SEND = preload("uid://j02mauoaf6gd")
-const API_FORM_SEND = preload("uid://c4o7lahhnqgbs")
 
-enum DESTINATION_TYPE { GOOGLE_FORMS, API }
-
-@export var destination : DESTINATION_TYPE = DESTINATION_TYPE.GOOGLE_FORMS
+@export var config: FeedbackConfig
 
 @export var impact_buttons : ButtonGroup
 @onready var info_field : TextEdit = $VBoxContainer3/TextEdit
@@ -19,6 +15,8 @@ enum DESTINATION_TYPE { GOOGLE_FORMS, API }
 )
 @export var scene_name_override : String = ""
 
+var _google_sender: GoogleFormsSender = preload("res://Feedback Form/GoogleFormSend.tscn").instantiate()
+var _api_sender: ApiFeedbackSender = preload("res://Feedback Form/APIFormSend.tscn").instantiate()
 var selected_impact_level: int = 4
 
 func _ready() -> void:
@@ -38,36 +36,28 @@ func _validate_ready_to_submit() -> bool:
 func _on_submit_pressed() -> void:
 	if !_validate_ready_to_submit():
 		return
+	submit_button.disabled=true
 	var payload : Dictionary = _build_payload()
 
 	# For Debugging
 	print("Feedback payload:")
 	print(JSON.stringify( payload, "\t"))
-
-	if destination == DESTINATION_TYPE.GOOGLE_FORMS:
-		var api_sender = API_FORM_SEND.instantiate()
-		add_child( api_sender )
-		var result = await api_sender.send( payload )
-
-		if result.ok:
-			print ("Feedback sent. Thank you.")
-		else:
-			print("Send failed (%s)" % result.http_code)
-			print("API error:", result)
-	
-	elif destination == DESTINATION_TYPE.API:
-		var google = GOOGLE_FORM_SEND.instantiate()
-		add_child( google )
-		var result = await google.send( payload )
-
-		if result.get( "ok", false ):
-			print ("Sent. Thank you.")
-		else:
-			print ("Failed (%s)" % str(result.get( "code", "no code" )))
-			print("Google Forms submit failed: ", result)
-		google.queue_free()
-
-	
+ 
+	var result: Dictionary
+	print (config.mode)
+	if config and config.mode == FeedbackConfig.Mode.GOOGLE_FORMS:
+		add_child(_google_sender)
+		result = await _google_sender.send(payload, config)
+		_google_sender.queue_free()
+	else:
+		add_child(_api_sender)
+		result = await _api_sender.send(payload, config)
+		_api_sender.queue_free()
+	print(result)
+	if result.get("ok", false):
+		print("Sent. Thank you.", false)
+	else:
+		printerr("Failed to send.", true)
 	var thanks = THANKYOU_BOX.instantiate()
 	add_sibling( thanks )
 	queue_free()

@@ -1,24 +1,21 @@
 class_name ApiFeedbackSender extends Node
 
-@export var api_url: String = "http://localhost/NyeDigitalGames/feedbackcollector.php"
-@export var api_key: String = "dev-feedback-key-123"
-
 @onready var http: HTTPRequest = HTTPRequest.new()
 
 func _ready() -> void:
 	add_child( http )
 
-func send( payload : Dictionary) -> Dictionary:
+func send( payload : Dictionary, config : FeedbackConfig ) -> Dictionary:
 	var headers : PackedStringArray = PackedStringArray([
 		"Content-Type: application/json",
 		"Accept: application/json",
-		"X-API-Key: %s" % api_key
+		"X-API-Key: %s" % config.api_key
 	])
 
 	var body : String = JSON.stringify( payload )
 
 	var error : int = http.request(
-		api_url,
+		config.api_url,
 		headers,
 		HTTPClient.METHOD_POST,
 		body

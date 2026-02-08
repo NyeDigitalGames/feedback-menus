@@ -4,9 +4,3 @@
 
 [node name="GoogleFormSend" type="Node" unique_id=1337787229]
 script = ExtResource("1_f20ek")
-base_url = "https://docs.google.com/forms/d/e/1FAIpQLSdDkpTfh31Ca6QFI4UMT08BF0_bU29RT_ubn_h7STMyAHD94w/formResponse?submit=Submit?usp=pp_url"
-entry_scene_name = "entry.2063045362"
-entry_platform = "entry.1107929602"
-entry_build_version = "entry.1399284050"
-entry_impact_level = "entry.1674288095"
-entry_intent = "entry.940109843"

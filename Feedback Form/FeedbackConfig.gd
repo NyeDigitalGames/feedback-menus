@@ -8,12 +8,15 @@ enum Mode { GOOGLE_FORMS, API }
 @export var game_version: String = ""
 
 # Google Forms
-@export var google_base_url: String = ""  # formResponse?submit=Submit... base
-@export var entry_category: String = ""
-@export var entry_message: String = ""
-@export var entry_email: String = ""
-@export var entry_context: String = ""    # optional (level/scene/build id)
+@export_category("Google Forms Info")
+@export var base_url: String = ""
+@export var entry_scene_name: String = ""
+@export var entry_platform: String = ""
+@export var entry_build_version: String = ""
+@export var entry_impact_level: String = ""
+@export var entry_intent: String = ""
 
 # API
+@export_category("API Info")
 @export var api_url: String = ""
 @export var api_key: String = ""  # optional
