@@ -2,12 +2,13 @@ class_name FeedbackCollector extends Control
 
 const THANKYOU_BOX = preload("uid://dtqg8qjd1gtsf")
 
-@export var config: FeedbackConfig
-
-@export var impact_buttons : ButtonGroup
 @onready var info_field : TextEdit = $VBoxContainer3/TextEdit
 @onready var submit_button : TextureButton = $SubmitButton
 
+#PART 5
+@export var config: FeedbackConfig
+
+@export var impact_buttons : ButtonGroup
 @export_category("Manual Overrides")
 @export var build_version: String = ProjectSettings.get_setting(
 	"application/config/version",
@@ -17,6 +18,7 @@ const THANKYOU_BOX = preload("uid://dtqg8qjd1gtsf")
 
 var _google_sender: GoogleFormsSender = preload("res://Feedback Form/GoogleFormSend.tscn").instantiate()
 var _api_sender: ApiFeedbackSender = preload("res://Feedback Form/APIFormSend.tscn").instantiate()
+
 var selected_impact_level: int = 4
 
 func _ready() -> void:
@@ -54,11 +56,12 @@ func _on_submit_pressed() -> void:
 		result = await _api_sender.send(payload, config)
 		_api_sender.queue_free()
 	print(result)
+	var thanks = THANKYOU_BOX.instantiate()
 	if result.get("ok", false):
 		print("Sent. Thank you.", false)
 	else:
 		printerr("Failed to send.", true)
-	var thanks = THANKYOU_BOX.instantiate()
+		thanks.output_label = "Failed to send.\n\nTry agian later."
 	add_sibling( thanks )
 	queue_free()
 

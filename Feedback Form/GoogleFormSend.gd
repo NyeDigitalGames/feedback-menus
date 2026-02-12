@@ -1,14 +1,5 @@
 class_name GoogleFormsSender extends Node
 
-#@export var base_url: String = ""
-#
-#@export_category("Google Form Entries")
-#@export var entry_scene_name: String = ""
-#@export var entry_platform: String = ""
-#@export var entry_build_version: String = ""
-#@export var entry_impact_level: String = ""
-#@export var entry_intent: String = ""
-
 @onready var http: HTTPRequest = HTTPRequest.new()
 
 func _ready() -> void:
@@ -35,12 +26,12 @@ func send(payload: Dictionary, config : FeedbackConfig) -> Dictionary:
 func _build_url( payload: Dictionary, config : FeedbackConfig ) -> String:
 	var url : String = config.base_url
 
-	# Always append with &
-	url += "&%s=%s" % [config.entry_scene_name, _encode( payload.get("scene_name", "") )]
-	url += "&%s=%s" % [config.entry_platform, _encode( payload.get("platform", "") )]
-	url += "&%s=%s" % [config.entry_build_version, _encode( payload.get("build_version", "") )]
-	url += "&%s=%s" % [config.entry_impact_level, _encode( payload.get("impact_level", "") )]
-	url += "&%s=%s" % [config.entry_intent, _encode( payload.get("intent", "") )]
+	# Always append with &entry.
+	url += "&entry.%s=%s" % [config.entry_scene_name, _encode( payload.get( "scene_name", "") )]
+	url += "&entry.%s=%s" % [config.entry_platform, _encode( payload.get( "platform", "") )]
+	url += "&entry.%s=%s" % [config.entry_build_version, _encode( payload.get( "build_version", "") )]
+	url += "&entry.%s=%s" % [config.entry_impact_level, _encode( payload.get( "impact_level", "") )]
+	url += "&entry.%s=%s" % [config.entry_intent, _encode( payload.get( "intent", "") )]
 
 	return url
 

@@ -34,7 +34,7 @@ func send( payload : Dictionary, config : FeedbackConfig ) -> Dictionary:
 func _parse_response( response : Array) -> Dictionary:
 	var result: int = response[0]
 	var code: int = response[1]
-	# response[2] is hyst page header info
+	# response[2] is just page header info
 	var body_bytes: PackedByteArray = response[3]
 	var body_text : String = body_bytes.get_string_from_utf8()
 
